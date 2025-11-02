@@ -37,11 +37,8 @@ function solve_primal(y_scenarios, E, μ, σ, σI2, f_vecs, ξl, ξu)
         [e=1:I1], sum(w[e,i] for i=1:I) == μ[e]
         [e=1:I1], sum(z[e,i] for i=1:I) <= σ[e]^2
         [j=1:(I2-I1)], sum(z_c[j,i] for i=1:I) <= σI2[j]
-
-        # ---------- Support (-∞, +∞) ----------
         [e=1:I1, i=1:I], w[e,i] >= ξl[e]*u[i]
         [e=1:I1, i=1:I], w[e,i] <= ξu[e]*u[i] 
-        # -------------------------------------- 
 
         [e=1:I1, i=1:I], soc_matrices[e] * [u[i], w[e,i], z[e,i]] in SecondOrderCone()
         [j=1:(I2-I1), i=1:I], [(z_c[j,i]+u[i])/2; [f_vecs[j]'*(w[:,i]-u[i].*μ), (z_c[j,i]-u[i])/2]] in SecondOrderCone()
